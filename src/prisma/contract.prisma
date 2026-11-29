@@ -1,0 +1,15 @@
+// use prisma-8
+
+enum StatusTarefa {
+  PENDENTE
+  EM_ANDAMENTO
+  CONCLUIDA
+}
+
+model Tarefa {
+  id        Int          @id @default(autoincrement())
+  titulo    String
+  descricao String?
+  status    StatusTarefa @default(PENDENTE)
+  criadaEm  DateTime     @default(now())
+}
