@@ -1,0 +1,223 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-29T14:29:01.421Z",
+  "__export_source": "nest-ast-insomnia-generator:1.0.0",
+  "resources": [
+    {
+      "_id": "wrk_nest_api",
+      "parentId": null,
+      "modified": 1795962541421,
+      "created": 1795962541421,
+      "name": "Nest To-Do API",
+      "description": "Coleção gerada automaticamente via TypeScript Compiler API",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_nest_api_base",
+      "parentId": "wrk_nest_api",
+      "modified": 1795962541421,
+      "created": 1795962541421,
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3000"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1795962541421,
+      "_type": "environment"
+    },
+    {
+      "_id": "fld_app",
+      "parentId": "wrk_nest_api",
+      "modified": 1795962541421,
+      "created": 1795962541421,
+      "name": "App",
+      "description": "Rotas de App",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1795962541421,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_get_gethello",
+      "parentId": "fld_app",
+      "modified": 1795962541421,
+      "created": 1795962541421,
+      "url": "{{ _.base_url }}/",
+      "name": "GET / (getHello)",
+      "description": "AppController.getHello",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1795962541421,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_tarefas",
+      "parentId": "wrk_nest_api",
+      "modified": 1795962541421,
+      "created": 1795962541421,
+      "name": "Tarefas",
+      "description": "Rotas de Tarefas",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1795962540421,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_get_tarefas_findall",
+      "parentId": "fld_tarefas",
+      "modified": 1795962541421,
+      "created": 1795962541421,
+      "url": "{{ _.base_url }}/tarefas",
+      "name": "GET /tarefas (findAll)",
+      "description": "TarefasController.findAll",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "id": "pair_status",
+          "name": "status",
+          "value": "PENDENTE",
+          "description": "Valores possíveis: PENDENTE, EM_ANDAMENTO, CONCLUIDA",
+          "disabled": true
+        }
+      ],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1795962541421,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_get_tarefas_1_findone",
+      "parentId": "fld_tarefas",
+      "modified": 1795962541421,
+      "created": 1795962541421,
+      "url": "{{ _.base_url }}/tarefas/1",
+      "name": "GET /tarefas/1 (findOne)",
+      "description": "TarefasController.findOne",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1795962541321,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_post_tarefas_create",
+      "parentId": "fld_tarefas",
+      "modified": 1795962541421,
+      "created": 1795962541421,
+      "url": "{{ _.base_url }}/tarefas",
+      "name": "POST /tarefas (create)",
+      "description": "TarefasController.create",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Estudar NestJS com Prisma\",\n  \"descricao\": \"Configurar Prisma 8 com SQLite\",\n  \"status\": \"PENDENTE\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1795962541221,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_patch_tarefas_1_update",
+      "parentId": "fld_tarefas",
+      "modified": 1795962541421,
+      "created": 1795962541421,
+      "url": "{{ _.base_url }}/tarefas/1",
+      "name": "PATCH /tarefas/1 (update)",
+      "description": "TarefasController.update",
+      "method": "PATCH",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Estudar NestJS com Prisma\",\n  \"descricao\": \"Configurar Prisma 8 com SQLite\",\n  \"status\": \"PENDENTE\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1795962541121,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_delete_tarefas_1_remove",
+      "parentId": "fld_tarefas",
+      "modified": 1795962541421,
+      "created": 1795962541421,
+      "url": "{{ _.base_url }}/tarefas/1",
+      "name": "DELETE /tarefas/1 (remove)",
+      "description": "TarefasController.remove",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1795962541021,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    }
+  ]
+}
