@@ -10,7 +10,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { StatusTarefa, Tarefa } from './entities/tarefa.entity';
+import { StatusTarefa } from './entities/tarefa.entity';
 import { TarefasService } from './tarefas.service';
 
 @Controller('tarefas')
@@ -19,19 +19,19 @@ export class TarefasController {
   constructor(private readonly tarefasService: TarefasService) {}
 
   @Get()
-  findAll(@Query('status') status?: StatusTarefa): Tarefa[] {
+  findAll(@Query('status') status?: StatusTarefa) {
     return this.tarefasService.findAll(status);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string): Tarefa | undefined {
+  findOne(@Param('id') id: string) {
     // Nota: No Passo 3 veremos como substituir esse Number(id) pelo ParseIntPipe!
     return this.tarefasService.findOne(Number(id));
   }
 
   @Post()
   // Por padrão, o NestJS já retorna HTTP 201 (Created) no @Post() e 200 nos demais
-  create(@Body() body: { titulo: string; descricao?: string }): Tarefa {
+  create(@Body() body: { titulo: string; descricao?: string }) {
     return this.tarefasService.create(body);
   }
 
@@ -40,13 +40,13 @@ export class TarefasController {
     @Param('id') id: string,
     @Body()
     body: { titulo?: string; descricao?: string; status?: StatusTarefa },
-  ): Tarefa | undefined {
+  ) {
     return this.tarefasService.update(Number(id), body);
   }
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT) // Retorna 204 No Content ao remover com sucesso
-  remove(@Param('id') id: string): void {
-    this.tarefasService.remove(Number(id));
+  async remove(@Param('id') id: string): Promise<void> {
+    await this.tarefasService.remove(Number(id));
   }
 }
