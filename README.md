@@ -44,7 +44,7 @@ $ bun run start:dev
 $ bun run start:prod
 ```
 
-## Run tests
+## Rode testes
 
 ```bash
 # unit tests
